@@ -1,0 +1,125 @@
+id,venue,type,booked,ready,cutoff,start,end,cash,value,issue,status,reason
+SC-086,Atlas,Deliver,55,89,300,89,97,5,5,Instruction enrichment,On time,
+SC-103,Meridian,Deliver,21,77,420,77,99,3,3,Instruction enrichment,On time,
+SC-115,Atlas,Entitlement,71,84,300,84,102,0,8,Standard validation,On time,
+SC-003,Atlas,Receive,104,105,300,105,117,-3,3,Standard validation,On time,
+SC-101,Atlas,Deliver,82,102,300,102,124,2,2,Matching repair,On time,
+SC-016,Atlas,Deliver,110,114,300,114,126,11,11,Standard validation,On time,
+SC-098,Atlas,Deliver,95,120,300,120,135,7,7,Standard validation,On time,
+SC-026,Atlas,Entitlement,123,128,300,128,140,0,12,Matching repair,On time,
+SC-023,Atlas,Deliver,102,125,300,125,143,8,8,Standard validation,On time,
+SC-057,Atlas,Receive,53,136,300,136,146,-9,9,Standard validation,On time,
+SC-036,Atlas,Deliver,93,145,300,146,157,12,12,Instruction enrichment,On time,
+SC-058,Atlas,Receive,144,149,300,149,157,-1,1,Standard validation,On time,
+SC-049,Atlas,Receive,78,145,300,145,164,-8,8,Matching repair,On time,
+SC-033,Atlas,Deliver,155,166,300,166,187,6,6,Standard validation,On time,
+SC-088,Atlas,Deliver,96,146,300,157,189,5,5,Matching repair,On time,
+SC-059,Atlas,Entitlement,179,182,300,187,190,0,9,Standard validation,On time,
+SC-017,Atlas,Receive,89,178,300,178,193,-11,11,Standard validation,On time,
+SC-122,Atlas,Entitlement,144,189,300,189,199,0,13,Standard validation,On time,
+SC-032,Atlas,Receive,134,191,300,191,203,-4,4,Standard validation,On time,
+SC-106,Atlas,Deliver,129,182,300,193,206,10,10,Instruction enrichment,On time,
+SC-096,Atlas,Entitlement,182,192,300,203,213,0,15,Standard validation,On time,
+SC-043,Atlas,Deliver,162,194,300,206,217,6,6,Standard validation,On time,
+SC-100,Atlas,Deliver,181,197,300,213,227,1,1,Standard validation,On time,
+SC-124,Atlas,Receive,167,191,300,199,228,-12,12,Matching repair,On time,
+SC-010,Atlas,Entitlement,161,198,300,217,231,0,10,Standard validation,On time,
+SC-069,Atlas,Receive,152,212,300,227,233,-11,11,Standard validation,On time,
+SC-071,Atlas,Deliver,216,219,300,231,242,5,5,Standard validation,On time,
+SC-097,Atlas,Deliver,195,197,300,228,244,3,3,Standard validation,On time,
+SC-040,Atlas,Receive,210,220,300,233,246,-4,4,Standard validation,On time,
+SC-007,Atlas,Receive,211,222,300,242,255,-6,6,Standard validation,On time,
+SC-095,Atlas,Deliver,176,225,300,244,258,1,1,Standard validation,On time,
+SC-092,Atlas,Deliver,227,232,300,246,263,9,9,Standard validation,On time,
+SC-006,Atlas,Deliver,212,236,300,255,272,5,5,Instruction enrichment,On time,
+SC-075,Atlas,Receive,163,249,300,263,275,-3,3,Matching repair,On time,
+SC-072,Atlas,Receive,208,252,300,272,282,-13,13,Instruction enrichment,On time,
+SC-042,Atlas,Entitlement,189,249,300,258,286,0,18,Matching repair,On time,
+SC-080,Atlas,Receive,157,259,300,282,295,-12,12,Standard validation,On time,
+SC-052,Atlas,Receive,130,253,300,275,298,-3,3,Instruction enrichment,On time,
+SC-031,Atlas,Deliver,241,264,300,298,300,1,1,Standard validation,Missed,In service at cutoff
+SC-068,Atlas,Entitlement,224,262,300,286,300,0,9,Matching repair,Missed,In service at cutoff
+SC-114,Atlas,Entitlement,213,263,300,295,300,0,19,Standard validation,Missed,In service at cutoff
+SC-108,Atlas,Receive,183,265,300,,300,-4,4,Standard validation,Missed,Analyst queue
+SC-054,Atlas,Deliver,244,280,300,,300,6,6,Standard validation,Missed,Analyst queue
+SC-084,Atlas,Receive,197,283,300,,300,-9,9,Standard validation,Missed,Analyst queue
+SC-041,Atlas,Deliver,273,286,300,,300,7,7,Instruction enrichment,Missed,Analyst queue
+SC-077,Atlas,Deliver,241,294,300,,300,8,8,Standard validation,Missed,Analyst queue
+SC-039,Atlas,Deliver,244,297,300,,300,12,12,Instruction enrichment,Missed,Analyst queue
+SC-014,Atlas,Receive,180,310,300,,300,-4,4,Matching repair,Missed,Not ready by cutoff
+SC-022,Atlas,Deliver,288,319,300,,300,7,7,Instruction enrichment,Missed,Not ready by cutoff
+SC-046,Atlas,Receive,267,384,300,,300,-3,3,Matching repair,Missed,Not ready by cutoff
+SC-056,Atlas,Receive,231,347,300,,300,-7,7,Instruction enrichment,Missed,Not ready by cutoff
+SC-060,Atlas,Receive,160,334,300,,300,-3,3,Matching repair,Missed,Not ready by cutoff
+SC-091,Atlas,Receive,279,343,300,,300,-7,7,Standard validation,Missed,Not ready by cutoff
+SC-116,Atlas,Deliver,297,333,300,,300,5,5,Standard validation,Missed,Not ready by cutoff
+SC-093,Meridian,Deliver,218,223,420,300,310,6,6,Standard validation,On time,
+SC-027,Meridian,Deliver,244,247,420,300,314,2,2,Standard validation,On time,
+SC-073,Meridian,Deliver,210,234,420,300,321,2,2,Matching repair,On time,
+SC-002,Meridian,Receive,256,259,420,310,326,-6,6,Standard validation,On time,
+SC-087,Meridian,Receive,213,273,420,321,332,-2,2,Instruction enrichment,On time,
+SC-015,Meridian,Deliver,236,274,420,326,336,4,4,Standard validation,On time,
+SC-004,Meridian,Deliver,241,261,420,314,343,10,10,Matching repair,On time,
+SC-102,Meridian,Receive,198,301,420,336,344,-8,8,Instruction enrichment,On time,
+SC-089,Meridian,Receive,191,280,420,332,345,-11,11,Standard validation,On time,
+SC-024,Meridian,Receive,251,306,420,345,353,-13,13,Instruction enrichment,On time,
+SC-118,Meridian,Receive,211,305,420,344,361,-5,5,Standard validation,On time,
+SC-055,Meridian,Entitlement,281,302,420,343,365,0,19,Matching repair,On time,
+SC-038,Meridian,Receive,264,307,420,361,369,-8,8,Standard validation,On time,
+SC-047,Meridian,Receive,306,316,420,365,380,-11,11,Instruction enrichment,On time,
+SC-070,Meridian,Deliver,317,328,420,369,380,3,3,Standard validation,On time,
+SC-019,Meridian,Deliver,290,307,420,353,381,7,7,Matching repair,On time,
+SC-081,Meridian,Deliver,293,333,420,380,386,6,6,Standard validation,On time,
+SC-035,Meridian,Receive,287,337,420,386,396,-4,4,Standard validation,On time,
+SC-048,Meridian,Receive,222,334,420,381,398,-9,9,Matching repair,On time,
+SC-028,Meridian,Deliver,314,333,420,380,399,9,9,Standard validation,On time,
+SC-110,Meridian,Deliver,322,341,420,399,411,6,6,Standard validation,On time,
+SC-111,Meridian,Deliver,312,339,420,396,414,2,2,Matching repair,On time,
+SC-050,Meridian,Deliver,331,341,420,398,418,5,5,Instruction enrichment,On time,
+SC-063,Meridian,Deliver,351,353,420,418,420,5,5,Standard validation,Missed,In service at cutoff
+SC-112,Meridian,Entitlement,328,347,420,411,420,0,11,Matching repair,Missed,In service at cutoff
+SC-123,Meridian,Deliver,344,352,420,414,420,4,4,Matching repair,Missed,In service at cutoff
+SC-120,Meridian,Entitlement,347,356,420,,420,0,17,Matching repair,Missed,Analyst queue
+SC-083,Meridian,Deliver,353,365,420,,420,3,3,Standard validation,Missed,Analyst queue
+SC-082,Meridian,Receive,299,369,420,,420,-2,2,Matching repair,Missed,Analyst queue
+SC-051,Meridian,Deliver,368,373,420,,420,4,4,Matching repair,Missed,Analyst queue
+SC-053,Meridian,Deliver,320,374,420,,420,2,2,Matching repair,Missed,Analyst queue
+SC-018,Meridian,Receive,335,377,420,,420,-11,11,Standard validation,Missed,Analyst queue
+SC-104,Meridian,Receive,308,385,420,,420,-3,3,Matching repair,Missed,Analyst queue
+SC-076,Meridian,Receive,312,386,420,,420,-4,4,Instruction enrichment,Missed,Analyst queue
+SC-011,Meridian,Receive,319,394,420,,420,-6,6,Standard validation,Missed,Analyst queue
+SC-113,Meridian,Deliver,370,395,420,,420,13,13,Matching repair,Missed,Analyst queue
+SC-037,Meridian,Receive,304,405,420,,420,-1,1,Standard validation,Missed,Analyst queue
+SC-005,Meridian,Entitlement,355,407,420,,420,0,20,Matching repair,Missed,Analyst queue
+SC-066,Meridian,Receive,300,417,420,,420,-7,7,Standard validation,Missed,Analyst queue
+SC-025,Meridian,Receive,394,488,420,,420,-8,8,Standard validation,Missed,Not ready by cutoff
+SC-030,Meridian,Receive,348,445,420,,420,-4,4,Instruction enrichment,Missed,Not ready by cutoff
+SC-064,Meridian,Receive,346,436,420,,420,-3,3,Matching repair,Missed,Not ready by cutoff
+SC-117,Meridian,Deliver,417,422,420,,420,3,3,Standard validation,Missed,Not ready by cutoff
+SC-121,Harbor,Deliver,268,305,510,420,432,7,7,Instruction enrichment,On time,
+SC-034,Harbor,Deliver,265,277,510,420,438,11,11,Matching repair,On time,
+SC-099,Harbor,Deliver,344,345,510,432,441,10,10,Standard validation,On time,
+SC-107,Harbor,Entitlement,316,328,510,420,445,0,5,Matching repair,On time,
+SC-029,Harbor,Receive,301,356,510,438,456,-12,12,Instruction enrichment,On time,
+SC-109,Harbor,Deliver,351,357,510,441,461,7,7,Standard validation,On time,
+SC-079,Harbor,Receive,345,369,510,456,462,-7,7,Standard validation,On time,
+SC-078,Harbor,Deliver,340,365,510,445,465,12,12,Standard validation,On time,
+SC-009,Harbor,Deliver,367,395,510,465,479,9,9,Standard validation,On time,
+SC-085,Harbor,Deliver,357,394,510,462,483,7,7,Matching repair,On time,
+SC-094,Harbor,Deliver,351,375,510,461,483,10,10,Matching repair,On time,
+SC-044,Harbor,Receive,364,425,510,483,493,-13,13,Instruction enrichment,On time,
+SC-045,Harbor,Deliver,365,419,510,479,494,2,2,Standard validation,On time,
+SC-065,Harbor,Deliver,398,408,510,494,504,4,4,Standard validation,On time,
+SC-062,Harbor,Entitlement,442,457,510,483,507,0,17,Matching repair,On time,
+SC-008,Harbor,Receive,370,500,510,507,510,-4,4,Standard validation,Missed,In service at cutoff
+SC-061,Harbor,Receive,482,488,510,504,510,-6,6,Standard validation,Missed,In service at cutoff
+SC-119,Harbor,Deliver,397,402,510,493,510,5,5,Standard validation,On time,
+SC-067,Harbor,Deliver,420,426,510,,510,8,8,Standard validation,Missed,Cash unavailable
+SC-012,Harbor,Deliver,402,433,510,,510,7,7,Standard validation,Missed,Cash unavailable
+SC-090,Harbor,Deliver,445,447,510,,510,8,8,Standard validation,Missed,Cash unavailable
+SC-021,Harbor,Deliver,441,460,510,,510,10,10,Matching repair,Missed,Cash unavailable
+SC-074,Harbor,Deliver,410,464,510,,510,6,6,Standard validation,Missed,Cash unavailable
+SC-001,Harbor,Receive,378,527,510,,510,-10,10,Instruction enrichment,Missed,Not ready by cutoff
+SC-013,Harbor,Receive,480,625,510,,510,-7,7,Standard validation,Missed,Not ready by cutoff
+SC-020,Harbor,Receive,427,567,510,,510,-12,12,Standard validation,Missed,Not ready by cutoff
+SC-105,Harbor,Receive,456,553,510,,510,-4,4,Standard validation,Missed,Not ready by cutoff

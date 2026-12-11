@@ -1,0 +1,40 @@
+// Add each measure separately to FactSimulation.
+// A policy row and a single configuration are required to keep seeds paired.
+Matched simulated days =
+IF (
+    HASONEVALUE ( DimScenario[ScenarioKey] ) && HASONEVALUE ( DimPolicy[PolicyKey] ),
+    DISTINCTCOUNT ( FactSimulation[Seed] )
+)
+
+Median missed instructions =
+IF ( NOT ISBLANK ( [Matched simulated days] ), MEDIAN ( FactSimulation[Missed] ) )
+
+P90 missed instructions =
+IF (
+    NOT ISBLANK ( [Matched simulated days] ),
+    PERCENTILE.INC ( FactSimulation[Missed], 0.9 )
+)
+
+Paired average fewer misses vs FIFO =
+IF (
+    NOT ISBLANK ( [Matched simulated days] ),
+    AVERAGE ( FactSimulation[FewerMissesVsFIFO] )
+)
+
+Matched days better than FIFO =
+IF (
+    NOT ISBLANK ( [Matched simulated days] ),
+    COALESCE ( CALCULATE (
+        DISTINCTCOUNT ( FactSimulation[Seed] ),
+        KEEPFILTERS ( FactSimulation[FewerMissesVsFIFO] > 0 )
+    ), 0 )
+)
+
+Matched days worse than FIFO =
+IF (
+    NOT ISBLANK ( [Matched simulated days] ),
+    COALESCE ( CALCULATE (
+        DISTINCTCOUNT ( FactSimulation[Seed] ),
+        KEEPFILTERS ( FactSimulation[FewerMissesVsFIFO] < 0 )
+    ), 0 )
+)
