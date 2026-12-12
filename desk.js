@@ -10,7 +10,7 @@
     headers.map(s=>'<th scope="col">'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const policies=['Ready-time FIFO','Earliest cutoff','Liquidity-aware'];
-  let scenario, selected, previousCSV=null;
+  let scenario, selected, previousCSV=null, timer=null;
   const updateSource=()=>{
     if(!window.SETTLEMENT){$('takeaway').textContent='The simulation data did not load. Please refresh or use the source repository.';return;}
     const key=['scenario','staff','cash'].map(id=>$(id).value).join('-');
@@ -19,6 +19,7 @@
     const best=Object.entries(scenario).sort((a,b)=>a[1].median-b[1].median || a[1].p90-b[1].p90)[0];
     const bm=best[1].median;
     const n=selected.median;
+    $('score').textContent=num(n);
     $('takeaway').textContent=policies[Number(best[0])]+' had the lowest typical misses here: '+num(bm)+' of 124.';
     const pick=label('policy');
     const paired=selected.mean_gain;
@@ -32,8 +33,10 @@
       const active=String(i)===$('policy').value;
       return '<div class="comparison-row'+(active?' selected':'')+'"><button type="button" data-policy="'+i+
         '" aria-pressed="'+active+'">'+policies[i]+'</button><div class="track" aria-hidden="true" style="--med:'+(100*r.median/max)+
-        '%;--p90:'+(100*r.p90/max)+'%"><i class="pairline"></i><i class="hollow"></i><i class="solid"></i></div><span>'+
-        num(r.median)+' / '+num(r.p90)+'</span></div>';}).join('');
+        '%;--p90:'+(100*r.p90/max)+'%"><i class="base"></i><i class="pairline"></i><i class="hollow"></i><i class="solid"></i></div><span>'+
+        num(r.median)+' / '+num(r.p90)+'</span></div>';}).join('')+
+      '<div class="axis" aria-hidden="true"><span></span><div class="ticks">'+
+      [0,1,2,3,4].map(i=>'<span>'+num(i*max/4)+'</span>').join('')+'</div><span>Median / P90</span></div>';
     const currentStaff=Number($('staff').value), currentCash=Number($('cash').value), si=$('scenario').value, pi=$('policy').value;
     const nextStaff=[2,3,4].find(v=>v>currentStaff);
     const nextCash=[20,40,65].find(v=>v>currentCash);
@@ -57,21 +60,23 @@
     drawReplay();
   };
   function chart(id,series,key,t){
-    const W=470,H=180,L=32,R=14,T=12,B=28,max=Math.max(4,...series.map(p=>p[key]));
+    const ink=key==='cash'?'#ffad73':'#d5b5ff';
+    const W=Math.max(230,Math.round($(id).clientWidth)),H=133,L=33,R=15,T=12,B=24,max=Math.max(4,...series.map(p=>p[key]));
     const x=v=>L+v/510*(W-L-R), y=v=>H-B-v/max*(H-T-B);
     const grid=[0,.5,1].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v*max)+'" y2="'+y(v*max)+
-      '" stroke="#d9dfd8"/><text x="'+(L-6)+'" y="'+(y(v*max)+4)+'" text-anchor="end">'+num(v*max)+'</text>').join('');
+      '" stroke="#3b3249"/><text x="'+(L-6)+'" y="'+(y(v*max)+4)+'" text-anchor="end">'+num(v*max)+'</text>').join('');
     const deadlines=[[300,'14:00'],[420,'16:00'],[510,'17:30']].map(([v,l])=>
-      '<path d="M '+x(v)+' '+T+' V '+(H-B)+'" stroke="#a48760" stroke-dasharray="3 4"/>'+
+      '<path d="M '+x(v)+' '+T+' V '+(H-B)+'" stroke="#9f779b" stroke-dasharray="3 4"/>'+
       '<text x="'+x(v)+'" y="'+(H-7)+'" text-anchor="'+(v===510?'end':'middle')+'">'+l+'</text>').join('');
     const points=series.map((p,i)=>i?(' H '+x(p.minute)+' V '+y(p[key])):'M '+x(p.minute)+' '+y(p[key])).join('');
     const current=series[t/15];
-    const marks='<path d="M '+x(t)+' '+T+' V '+(H-B)+'" stroke="#2c4f70"/><circle cx="'+x(t)+'" cy="'+y(current[key])+'" r="5" fill="#2c4f70"><title>'+
+    const marks='<path d="M '+x(t)+' '+T+' V '+(H-B)+'" stroke="#f8f1f5"/><circle cx="'+x(t)+'" cy="'+y(current[key])+'" r="5" fill="#f8f1f5"><title>'+
       time(t)+' : '+current[key]+'</title></circle>';
     $(id).innerHTML='<svg role="img" aria-label="'+(key==='cash'?'Cash available ': 'Ready queue ')+'at '+time(t)+': '+current[key]+
-      (key==='cash'?' lakh rupees':' instructions')+'" viewBox="0 0 '+W+' '+H+'" style="font:12px system-ui;fill:#4c5b67">'+
+      (key==='cash'?' lakh rupees':' instructions')+'" viewBox="0 0 '+W+' '+H+'" fill="#c2b5cd">'+
       grid+deadlines+'<text x="'+L+'" y="'+(H-7)+'">09:00</text>'+
-      '<path d="'+points+'" fill="none" stroke="#176b63" stroke-width="2.5"/>'+marks+'</svg>';
+      '<path d="'+points+' L '+x(510)+' '+(H-B)+' H '+L+' Z" fill="'+ink+'" fill-opacity=".13"/>'+
+      '<path d="'+points+'" fill="none" stroke="'+ink+'" stroke-width="2"/>'+marks+'</svg>';
   }
   function drawReplay(){
     if(!selected)return;
@@ -83,6 +88,19 @@
     $('waiting').textContent=num(s.queue);
     $('blocked').textContent=num(s.cash_blocked);
     chart('cash-chart',series,'cash',t); chart('queue-chart',series,'queue',t);
+    $('venue-board').innerHTML=[['Atlas',300],['Meridian',420],['Harbor',510]].map(([venue,cutoff])=>{
+      const booked=selected.replay.trades.filter(r=>r.venue===venue&&r.booked<=t);
+      const counts=[
+        booked.filter(r=>r.end<=t&&r.status==='On time').length,
+        booked.filter(r=>r.end>t).length,
+        booked.filter(r=>r.end<=t&&r.status==='Missed').length
+      ];
+      return '<div class="venue"><div class="venue-head"><strong>'+venue+'</strong><time>'+time(cutoff)+
+        '</time></div><div class="venue-bar" aria-hidden="true">'+counts.map(n=>'<i style="width:'+
+        (booked.length?100*n/booked.length:0)+'%"></i>').join('')+
+        '</div><div class="venue-stats"><span>'+counts[0]+' settled</span><span>'+counts[1]+' open</span><span>'+
+        counts[2]+' missed</span></div></div>';
+    }).join('');
     const closed=selected.replay.trades.filter(r=>r.end<=t && r.status==='Missed');
     const labels=Object.keys(selected.replay.causes);
     $('causes').innerHTML=labels.map(l=>'<div><strong>'+closed.filter(r=>r.reason===l).length+'</strong>'+esc(l)+'</div>').join('');
@@ -101,10 +119,35 @@
   }
   for(const id of ['scenario','staff','cash','policy'])$(id).addEventListener('change',updateSource);
   for(const id of ['minute','filter'])$(id).addEventListener(id==='minute'?'input':'change',drawReplay);
-  $('jump-close').addEventListener('click',()=>{$('minute').value=510;drawReplay();});
+  function stopReplay(){
+    if(timer!==null)clearInterval(timer);
+    timer=null;
+    $('play').textContent='Play replay';
+  }
+  $('play').addEventListener('click',()=>{
+    if(timer!==null){stopReplay();return;}
+    if(Number($('minute').value)===510){$('minute').value=0;drawReplay();}
+    $('play').textContent='Pause replay';
+    timer=setInterval(()=>{
+      const next=Math.min(510,Number($('minute').value)+15);
+      $('minute').value=next;drawReplay();
+      if(next===510)stopReplay();
+    },450);
+  });
+  $('minute').addEventListener('input',stopReplay);
+  $('jump-close').addEventListener('click',()=>{stopReplay();$('minute').value=510;drawReplay();});
   $('comparison').addEventListener('click',e=>{
     const button=e.target.closest('[data-policy]');
     if(button){const p=button.dataset.policy;$('policy').value=p;updateSource();document.querySelector('[data-policy="'+p+'"]').focus({preventScroll:true});}
   });
+  let lastWidth=0;
+  new ResizeObserver(([entry])=>{
+    const w=Math.round(entry.contentRect.width);
+    if(w===lastWidth||!selected)return;
+    lastWidth=w;
+    const t=Number($('minute').value);
+    chart('cash-chart',selected.replay.series,'cash',t);
+    chart('queue-chart',selected.replay.series,'queue',t);
+  }).observe($('cash-chart'));
   updateSource();
 })();
