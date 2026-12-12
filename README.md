@@ -24,7 +24,7 @@ With combined disruption, three analysts and ₹40 lakh in opening cash, **earli
 | SQL and data quality | [Version-aware SQL staging](stage.sql), venue joins, exclusion of cancellations, [raw fixture](raw_booking_fixture.csv) and [dimension/fact files](Power-BI-Guide.md) |
 | Python and quantitative analysis | [Discrete-event engine](simulation.py), seed-matched counterfactual comparisons, tail performance and [executable controls tests](test_simulation.py) |
 | Excel and BI | [Formula-driven Excel workbook](Settlement-Control-Workbook.xlsx), [typed Power Query imports](Power-Query.m), [DAX measures](measures.dax), and a [Power BI-ready star schema](Power-BI-Guide.md). No PBIX is included. |
-| Dashboard design and reporting | Median/P90 policy comparison, linked intraday charts, time scrubber and playback, venue-by-venue cutoff board, exception filter and CSV evidence export |
+| Dashboard design and reporting | Median/P90 policy comparison, paired-day outcome counts, an interactive staffing × cash sensitivity matrix, linked intraday charts, time scrubber and playback, venue-by-venue cutoff board, exception filter and CSV evidence export |
 | Business analysis, UAT and incident communication | [Requirements, UAT traceability, escalation playbook and stakeholder handoff](Business-Analysis-Pack.md), plus the [scenario decision memo](Decision-Memo.md) |
 
 ## Reproduce

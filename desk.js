@@ -23,6 +23,10 @@
     $('takeaway').textContent=policies[Number(best[0])]+' had the lowest typical misses here: '+num(bm)+' of 124.';
     const pick=label('policy');
     const paired=selected.mean_gain;
+    $('p90-score').textContent=num(selected.p90);
+    $('paired-score').textContent=pick===policies[0]?'Baseline':num(selected.improved)+' / 60';
+    $('paired-note').textContent=pick===policies[0]?'Other rules are compared with FIFO':
+      'days better · '+selected.worse+' worse · '+(60-selected.improved-selected.worse)+' tied';
     $('context').textContent=pick+' had a median of '+num(n)+' misses and '+num(selected.p90)+' on a high-miss day. '+
       (pick===policies[0]?'This is the baseline for paired comparisons.':
       'Versus FIFO ('+num(base.median)+' median), the selected rule had fewer misses on '+
@@ -38,6 +42,21 @@
       '<div class="axis" aria-hidden="true"><span></span><div class="ticks">'+
       [0,1,2,3,4].map(i=>'<span>'+num(i*max/4)+'</span>').join('')+'</div><span>Median / P90</span></div>';
     const currentStaff=Number($('staff').value), currentCash=Number($('cash').value), si=$('scenario').value, pi=$('policy').value;
+    const cashLevels=[20,40,65], staffLevels=[2,3,4];
+    const keyFor=(a,cash)=>[si,a,cash].join('-');
+    const medAt=(a,cash)=>window.SETTLEMENT[keyFor(a,cash)][pi].median;
+    const vals=staffLevels.flatMap(a=>cashLevels.map(cash=>medAt(a,cash)));
+    const lo=Math.min(...vals),hi=Math.max(...vals);
+    const matrixCells=staffLevels.map(a=>'<tr><th scope="row">'+a+'</th>'+cashLevels.map(cash=>{
+      const v=medAt(a,cash),shade=hi===lo?2:Math.round(4*(hi-v)/(hi-lo));
+      const active=a===currentStaff&&cash===currentCash;
+      return '<td><button type="button" class="heat h'+shade+'" data-staff="'+a+'" data-cash="'+cash+
+        '" aria-pressed="'+active+'" aria-label="'+a+' analysts, '+cash+' lakh opening cash: '+num(v)+' median misses">'+num(v)+'</button></td>';
+    }).join('')+'</tr>').join('');
+    $('matrix-caption').textContent='Median misses under '+pick+'. Select a cell to test that setup.';
+    $('matrix-grid').innerHTML='<table class="heat-table"><caption class="sr-only">Median daily misses by analyst count and opening cash</caption>'+
+      '<thead><tr><th scope="col">Analysts</th>'+cashLevels.map(cash=>'<th scope="col">'+rupee(cash)+'</th>').join('')+
+      '</tr></thead><tbody>'+matrixCells+'</tbody></table>';
     const nextStaff=[2,3,4].find(v=>v>currentStaff);
     const nextCash=[20,40,65].find(v=>v>currentCash);
     const resource=(type, next, key, name)=>{
@@ -60,20 +79,20 @@
     drawReplay();
   };
   function chart(id,series,key,t){
-    const ink=key==='cash'?'#ffad73':'#d5b5ff';
+    const ink=key==='cash'?'#0758c9':'#08788a';
     const W=Math.max(230,Math.round($(id).clientWidth)),H=133,L=33,R=15,T=12,B=24,max=Math.max(4,...series.map(p=>p[key]));
     const x=v=>L+v/510*(W-L-R), y=v=>H-B-v/max*(H-T-B);
     const grid=[0,.5,1].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v*max)+'" y2="'+y(v*max)+
-      '" stroke="#3b3249"/><text x="'+(L-6)+'" y="'+(y(v*max)+4)+'" text-anchor="end">'+num(v*max)+'</text>').join('');
+      '" stroke="#dce5f1"/><text x="'+(L-6)+'" y="'+(y(v*max)+4)+'" text-anchor="end">'+num(v*max)+'</text>').join('');
     const deadlines=[[300,'14:00'],[420,'16:00'],[510,'17:30']].map(([v,l])=>
-      '<path d="M '+x(v)+' '+T+' V '+(H-B)+'" stroke="#9f779b" stroke-dasharray="3 4"/>'+
+      '<path d="M '+x(v)+' '+T+' V '+(H-B)+'" stroke="#9d4154" stroke-dasharray="3 4"/>'+
       '<text x="'+x(v)+'" y="'+(H-7)+'" text-anchor="'+(v===510?'end':'middle')+'">'+l+'</text>').join('');
     const points=series.map((p,i)=>i?(' H '+x(p.minute)+' V '+y(p[key])):'M '+x(p.minute)+' '+y(p[key])).join('');
     const current=series[t/15];
-    const marks='<path d="M '+x(t)+' '+T+' V '+(H-B)+'" stroke="#f8f1f5"/><circle cx="'+x(t)+'" cy="'+y(current[key])+'" r="5" fill="#f8f1f5"><title>'+
+    const marks='<path d="M '+x(t)+' '+T+' V '+(H-B)+'" stroke="#23334d"/><circle cx="'+x(t)+'" cy="'+y(current[key])+'" r="5" fill="#23334d"><title>'+
       time(t)+' : '+current[key]+'</title></circle>';
     $(id).innerHTML='<svg role="img" aria-label="'+(key==='cash'?'Cash available ': 'Ready queue ')+'at '+time(t)+': '+current[key]+
-      (key==='cash'?' lakh rupees':' instructions')+'" viewBox="0 0 '+W+' '+H+'" fill="#c2b5cd">'+
+      (key==='cash'?' lakh rupees':' instructions')+'" viewBox="0 0 '+W+' '+H+'" fill="#415675">'+
       grid+deadlines+'<text x="'+L+'" y="'+(H-7)+'">09:00</text>'+
       '<path d="'+points+' L '+x(510)+' '+(H-B)+' H '+L+' Z" fill="'+ink+'" fill-opacity=".13"/>'+
       '<path d="'+points+'" fill="none" stroke="'+ink+'" stroke-width="2"/>'+marks+'</svg>';
@@ -139,6 +158,13 @@
   $('comparison').addEventListener('click',e=>{
     const button=e.target.closest('[data-policy]');
     if(button){const p=button.dataset.policy;$('policy').value=p;updateSource();document.querySelector('[data-policy="'+p+'"]').focus({preventScroll:true});}
+  });
+  $('matrix-grid').addEventListener('click',e=>{
+    const cell=e.target.closest('[data-staff][data-cash]');
+    if(!cell)return;
+    const {staff,cash}=cell.dataset;
+    $('staff').value=staff;$('cash').value=cash;updateSource();
+    $('matrix-grid').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
   });
   let lastWidth=0;
   new ResizeObserver(([entry])=>{

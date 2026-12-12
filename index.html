@@ -1,18 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15121a"><meta name="description" content="An interactive simulation of settlement deadlines, intraday cash and desk staffing."><title>Settlement Cutoff Lab · Settlement Desk</title><link rel="stylesheet" href="style.css?v=desk2"><script defer src="scenario-data.js"></script><script defer src="desk.js?v=desk2"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf0f8"><meta name="description" content="An interactive simulation of settlement deadlines, intraday cash and desk staffing."><title>Settlement Cutoff Lab · Settlement Desk</title><link rel="stylesheet" href="style.css?v=research3"><script defer src="scenario-data.js"></script><script defer src="desk.js?v=research3"></script></head>
 <body>
 <a class="skip" href="#simulate">Skip to simulator</a>
 <header class="top"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24L12 8v11L21 8v11l8-11"/></svg><span>SETTLEMENT<br>CUTOFF LAB</span></a><nav aria-label="Dashboard"><a href="#simulate">01 Compare</a><a href="#replay">02 Replay</a><a href="#evidence">03 Audit</a></nav><span class="badge">Synthetic data</span></header>
 <main>
-<section class="hero" aria-labelledby="headline"><div><p class="eyebrow"><span class="dot"></span> CAPITAL MARKETS / CASE STUDY 04</p><h1 id="headline">The Settlement <em>Desk</em></h1><p class="lede">Which change gets more trades settled on time: a smarter queue, another analyst, or more cash? Compare policies, then replay a day to see what blocked settlement.</p></div><dl class="manifest"><div><dd>124</dd><dt>instructions per day</dt></div><div><dd>60</dd><dt>matched days per setup</dt></div><div><dd>03</dd><dt>fictional venues</dt></div></dl></section>
+<section class="hero" aria-labelledby="headline"><div><p class="eyebrow"><span class="dot"></span> CAPITAL MARKETS RESEARCH / 04</p><h1 id="headline">Settlement Cutoff Lab</h1><p class="lede">Which helps more under pressure: a different queue rule, another analyst, or more opening cash?</p></div><dl class="manifest"><div><dd>124</dd><dt>instructions per day</dt></div><div><dd>60</dd><dt>matched days per setup</dt></div><div><dd>3</dd><dt>fictional venues</dt></div></dl></section>
 <section class="workbench" id="simulate" aria-label="Policy comparison">
-<aside class="settings"><p class="eyebrow">01 / DESK SETUP</p><h2>Set the conditions</h2><p>All three rules face the same 60 simulated days.</p>
+<div class="settings">
+<div class="settings-head"><p class="eyebrow">01 / SCENARIO ANALYSIS</p><details><summary>Dispatch rules</summary><p><strong>FIFO:</strong> Oldest ready instruction first. <strong>Earliest cutoff:</strong> Next deadline first. <strong>Liquidity-aware:</strong> When a delivery lacks cash, prioritize eligible receipts; otherwise prioritize instructions with the least time to spare.</p></details></div>
 <div class="controls"><label for="scenario">Scenario<select id="scenario"><option value="0">Normal day</option><option value="1">Late incoming cash</option><option value="2" selected>Combined disruption</option></select></label><label for="staff">Analysts on shift<select id="staff"><option>2</option><option selected>3</option><option>4</option></select></label><label for="cash">Opening available cash<select id="cash"><option value="20">₹20 lakh</option><option value="40" selected>₹40 lakh</option><option value="65">₹65 lakh</option></select></label><label for="policy">Dispatch rule<select id="policy"><option value="0">Ready-time FIFO</option><option value="1" selected>Earliest cutoff</option><option value="2">Liquidity-aware</option></select></label></div>
-<details><summary>How the rules work</summary><p><strong>FIFO:</strong> Oldest ready instruction first. <strong>Earliest cutoff:</strong> Next deadline first. <strong>Liquidity-aware:</strong> When a delivery lacks cash, prioritize eligible receipts; otherwise prioritize instructions with the least time to spare.</p></details></aside>
-<div class="decision"><div class="finding" aria-live="polite"><div><p class="eyebrow">OPERATING TAKEAWAY</p><h2 id="takeaway">Compare the dispatch rules</h2><p id="context"></p></div><div class="score"><strong id="score">—</strong><small>median misses<br>selected rule</small></div></div>
-<div class="policy"><div class="section-head"><div><p class="eyebrow">POLICY PERFORMANCE</p><h3>Typical vs. difficult days</h3></div><div class="legend"><span><i class="solid"></i>Median</span><span><i class="hollow"></i>P90</span></div></div>
-<p class="sub">Misses per day · fewer is better. P90 is the level that about 90% of days stayed at or below.</p><div id="comparison"></div><details><summary>View exact counts and missed notional</summary><div class="scroll-table" id="policy-table"></div></details></div>
-<div class="resources"><div><p class="eyebrow">ONE CHANGE AT A TIME</p><h3>Staffing vs. cash</h3></div><div id="resource-cards"></div></div></div>
+</div>
+<div class="scoreboard" aria-label="Selected setup metrics">
+<div><span>Typical day</span><strong id="score">—</strong><small>median misses out of 124</small></div>
+<div><span>Difficult day</span><strong id="p90-score">—</strong><small>90th percentile misses</small></div>
+<div class="paired"><span>Same-day comparison vs. FIFO</span><strong id="paired-score">—</strong><small id="paired-note"></small></div>
+</div>
+<div class="analytics-grid">
+<div class="policy"><div class="section-head"><div><p class="eyebrow">RULE COMPARISON</p><h2>Who misses fewer cutoffs?</h2></div></div>
+<p class="sub">60 matched days per rule. In about 90% of days, misses stayed at or below P90.</p>
+<div class="legend"><span><i class="solid"></i>Median</span><span><i class="hollow"></i>P90</span></div>
+<div id="comparison"></div>
+<details><summary>View exact counts and missed notional</summary><div class="scroll-table" id="policy-table"></div></details></div>
+<div class="matrix"><p class="eyebrow">RESOURCE SENSITIVITY</p><h2>Staffing × opening cash</h2><p class="sub" id="matrix-caption"></p>
+<div id="matrix-grid"></div><div class="matrix-foot"><span><i></i>Darker = fewer misses</span><span>Outlined = current setup</span></div></div>
+</div>
+<div class="finding" aria-live="polite"><div><p class="eyebrow">WHAT THE DATA SAYS</p><h2 id="takeaway">Compare the dispatch rules</h2><p id="context"></p></div><div class="resources"><h3>Change one resource</h3><div id="resource-cards"></div></div></div>
 </section>
 <section class="panel" id="replay"><div class="section-head wide"><div><p class="eyebrow">02 / INTRADAY REPLAY</p><h2>Follow the cash and the queue</h2></div><p>Scrub a separate simulated day. Cash, queue, venue outcomes and evidence follow the same clock.</p></div>
 <div class="clock"><div class="clock-toolbar"><label for="minute">Replay clock <output id="time" for="minute">13:30</output></label><button type="button" id="play">Play replay</button></div><input id="minute" type="range" min="0" max="510" step="15" value="270"><div class="time-ends"><span>09:00</span><span>17:30</span></div></div>
