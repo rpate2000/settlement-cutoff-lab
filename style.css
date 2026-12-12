@@ -11,3 +11,24 @@ details{font-size:.80rem;border-top:1px solid var(--line);margin-top:9px;padding
 @media(max-width:930px){.hero{grid-template-columns:1fr;gap:10px}.manifest{width:max-content;max-width:100%}}@media(max-width:740px){.analytics-grid,.replay-grid,.finding{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.wide,.handoff{align-items:flex-start;flex-direction:column;gap:4px}.wide>p{margin-top:0}.top{flex-wrap:wrap;min-height:0;padding-block:10px;gap:10px}.top nav{order:3;flex-basis:100%}.hero{padding-top:17px;padding-bottom:14px}.handoff .links{margin-top:8px}}@media(max-width:420px){.comparison-row,.axis{grid-template-columns:minmax(83px,96px) minmax(0,1fr) 66px;gap:5px}.comparison-row>span{font-size:.68rem}.comparison-row button{font-size:.71rem;padding-inline:4px}.readings,.causes{grid-template-columns:repeat(2,1fr)}.manifest{padding:7px 0}.manifest div{padding:0 8px}.manifest dt{font-size:.65rem}.manifest dd{font-size:1.2rem}.scoreboard>div{padding:7px 7px 9px}.scoreboard span{font-size:.70rem}.scoreboard small{font-size:.70rem}.scoreboard strong{font-size:1.2rem}.controls label{font-size:.71rem}.controls select{font-size:.79rem;padding:.5rem .33rem}}@media(prefers-reduced-motion:no-preference){button,.button{transition:background .16s,border-color .16s}.venue-bar i{transition:width .2s}}
 @media(max-width:930px){.hero{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.manifest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.manifest div{min-width:0}}
 @media(max-width:480px){.controls label:first-child,.controls label:last-child{grid-column:1/-1}}
+
+/* Blueprint artwork is deliberately kept outside plotting and reading surfaces. */
+.hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(280px,46%);gap:clamp(8px,2vw,28px);padding-block:19px 16px}
+.hero::before{content:"";position:absolute;z-index:-1;inset:3px -8px 0 18%;pointer-events:none;background:radial-gradient(ellipse at 76% 45%,#b9d5f577,transparent 68%),repeating-linear-gradient(143deg,#6999d51a 0 1px,transparent 1px 19px);mask-image:radial-gradient(ellipse at 76% 49%,#000 8%,transparent 74%)}
+.hero .manifest{margin-top:12px;width:max-content;max-width:100%;background:#f9fbffbf;padding-block:6px}
+.hero .manifest dd{font-size:1.25rem}.hero .manifest dt{font-size:.70rem}
+.settlement-art{min-width:0;width:100%;max-width:530px;justify-self:end;perspective:800px;position:relative}
+.settlement-art svg{display:block;width:100%;height:auto;overflow:visible}
+.scene{transform:rotateX(var(--art-x,0deg)) rotateY(var(--art-y,0deg));transform-origin:center;will-change:transform}
+.settlement-art svg text{font:700 13px var(--mono);letter-spacing:.045em;fill:#244974;paint-order:stroke;stroke:#eaf2fc;stroke-width:3px;stroke-linejoin:round}
+.settlement-art figcaption{text-align:right;margin:-6px 11px 0 0;font:750 .60rem var(--mono);letter-spacing:.065em;color:#365b83}
+.settlement-art figcaption span{font-weight:450}
+.policy,.matrix,.panel,.handoff{box-shadow:0 2px 0 #b8cce43d,0 8px 22px #28578708}
+.venues,.handoff{position:relative;isolation:isolate;overflow:hidden}
+.venues::before,.handoff::before{content:"";pointer-events:none;position:absolute;z-index:-1;right:-8px;bottom:-20px;width:58%;height:80%;background:repeating-linear-gradient(30deg,transparent 0 14px,#6e9bcb35 14px 15px),repeating-linear-gradient(-30deg,transparent 0 14px,#6e9bcb32 14px 15px);mask-image:radial-gradient(ellipse at 93% 88%,black,transparent 63%)}
+.handoff::before{width:55%;height:130%;right:18%}
+.matrix{background-image:linear-gradient(142deg,#fff 65%,#eef6ff)}
+@media(prefers-reduced-motion:no-preference){.scene{transition:transform .23s ease-out}.settlement-art:hover .settlement-route{stroke-dasharray:5 5;animation:trace-route 2s linear 2}}
+@keyframes trace-route{to{stroke-dashoffset:-50}}
+@media(max-width:790px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.settlement-art{max-width:420px;justify-self:center;margin-top:6px}.hero .manifest{margin-top:10px}.settlement-art figcaption{text-align:center;margin-right:0}}
+@media(max-width:420px){.hero .manifest{width:100%}.settlement-art svg text{font-size:15px}.settlement-art figcaption{font-size:.55rem}}

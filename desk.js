@@ -166,6 +166,18 @@
     $('staff').value=staff;$('cash').value=cash;updateSource();
     $('matrix-grid').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
   });
+  const art=$('settlement-art'), scene=$('settlement-scene');
+  const canTilt=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const resetArt=()=>{scene.style.removeProperty('--art-x');scene.style.removeProperty('--art-y');};
+  art.addEventListener('pointermove',e=>{
+    if(!canTilt.matches||e.pointerType==='touch')return;
+    const r=art.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    scene.style.setProperty('--art-x',(-10*y).toFixed(2)+'deg');
+    scene.style.setProperty('--art-y',(13*x).toFixed(2)+'deg');
+  });
+  art.addEventListener('pointerleave',resetArt);
+  canTilt.addEventListener('change',resetArt);
   let lastWidth=0;
   new ResizeObserver(([entry])=>{
     const w=Math.round(entry.contentRect.width);
